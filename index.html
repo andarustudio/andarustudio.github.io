@@ -1,50 +1,630 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="id" data-theme="light">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta charset="UTF-8">
-	<!-- TITLE	-->
-    <title>Andaru Studio - Profile</title>
-	<!-- CSS LINK	-->
-    <link rel="stylesheet" href="style.css">
-	<!-- ICON LINK	-->
-    <link rel="icon" href="favicon.ico" type="image/x-icon"/>
-	<!-- JAVASCRIPT LINK	-->
-	<script src="https://kit.fontawesome.com/cfe6c5847d.js" crossorigin="anonymous"></script>
-	
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AndaruStudio — Jasa Pembuatan Website Bisnis, Sistem Web &amp; Aplikasi Desktop</title>
+  <meta name="description" content="AndaruStudio membantu pemilik bisnis, UMKM, dan profesional membangun website company profile, landing page jualan, personal branding, sistem informasi web, serta aplikasi desktop Windows berbasis Rust.">
+  <link rel="icon" type="image/png" href="assets/andarustudio-logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('andarustudio_theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
-
 <body>
-<!-- PULSE	-->
-<!--
-<a id="pulseCircle"></a>
--->
-	
-	<!-- USER PHOTO	-->
-	<img id="userPhoto" src="pp.png" alt="User Photo"></img>
-	
-	<!-- <div class="cc-profile-image"><a href="#"><img src="pp.png" alt="Image"/></a></div>
-	-->
-    <!-- USERNAME	-->
-    <a href="https://www.instagram.com/andarustudio" id="userName">@andarustudio</a>
-    <!-- LINKS		-->
-	<div id="links">
-	<!-- LINKS WITHOUT ICON	-->
-	<!--
-    <a class="link" href="https://www.instagram.com/andarustudio" target="">Instagram</a>
-    <a class="link" href="https://api.whatsapp.com/send?phone=6285156955465&text=Hai%20Andaru,%20Bisa%20Minta%20Daftar%20Paket?" target="">Whatsapp</a>
-    <a class="link" href="https://www.tokopedia.com/andarustudio" target="">Tokopedia</a>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="assets/andarustudio-logo.png" alt="Logo AndaruStudio" class="brand-logo" width="28" height="28">
+        <span>AndaruStudio</span>
+      </a>
 
-	-->
-	
-	<!-- LINKS WITH ICON (fontawsome.com)	-->
-	<a class="link" href="https://www.instagram.com/andarustudio" target=""><i class="fab fa-instagram"></i>&nbsp; Instagram</a>
-    	<a class="link" href="https://api.whatsapp.com/send?phone=6285156955465&text=Hai%20Andaru,%20Bisa%20Minta%20Daftar%20Paket?" target=""><i class="fab fa-whatsapp"></i>&nbsp; Whatsapp</a>
-	<a class="link" href="https://www.tokopedia.com/andarustudio" target=""><i class="fas fa-store"></i>&nbsp; Tokopedia</a>
-	<a class="link" href="https://play.google.com/store/apps/details?id=andarustudio.batagorhidayah" target=""><i class="fab fa-google-play"></i>&nbsp;Contoh Aplikasi 1</a>
-    	<a class="link" href="https://play.google.com/store/apps/details?id=andarustudio.wisataasik" target=""><i class="fab fa-google-play"></i>&nbsp;Contoh Aplikasi 2</a>
-	</div>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#layanan" class="nav-link">Layanan</a>
+        <a href="#portofolio" class="nav-link">Portofolio</a>
+        <a href="#alur" class="nav-link">Alur Kerja</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#kontak" class="nav-link">Kontak</a>
+      </nav>
 
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Ganti tema terang atau gelap" title="Ganti tema">
+          <svg id="theme-icon-sun" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a href="https://lynk.id/andarustudio" target="_blank" rel="noopener noreferrer" class="link-plain header-lynk">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          <span>Lynk.id</span>
+        </a>
+
+        <a href="https://wa.me/6285117439988" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm header-cta-desktop">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+          </svg>
+          <span>Konsultasi WA</span>
+        </a>
+
+        <button type="button" id="mobile-menu-btn" class="btn-icon mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Menu mobile">
+      <nav class="mobile-drawer-nav">
+        <a href="#layanan" class="nav-link">Layanan</a>
+        <a href="#portofolio" class="nav-link">Portofolio</a>
+        <a href="#alur" class="nav-link">Alur Kerja</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#kontak" class="nav-link">Kontak</a>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <a href="https://wa.me/6285117439988" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width:100%;">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+          </svg>
+          <span>Konsultasi WA</span>
+        </a>
+        <a href="https://lynk.id/andarustudio" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="width:100%;">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          <span>Katalog Lynk.id</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-line">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Slot pengerjaan bulan ini tersedia</span>
+          </div>
+
+          <h1>Website yang membuat bisnis Anda terlihat meyakinkan dan siap menjual</h1>
+
+          <p class="hero-desc">
+            AndaruStudio membantu pemilik bisnis, UMKM, dan profesional membangun website company profile, landing page jualan, dan personal branding yang cepat di HP — sekaligus siap mengembangkan sistem informasi web dan aplikasi desktop Rust sesuai kebutuhan operasional Anda.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="https://wa.me/6285117439988?text=Halo%20AndaruStudio%2C%20saya%20ingin%20konsultasi%20pembuatan%20website%20atau%20aplikasi." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+              </svg>
+              <span>Konsultasi Gratis via WhatsApp</span>
+            </a>
+
+            <a href="https://lynk.id/andarustudio" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h6v6"></path>
+                <path d="M10 14 21 3"></path>
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              </svg>
+              <span>Lihat Produk di Lynk.id</span>
+            </a>
+          </div>
+
+          <div class="hero-facts">
+            <span>Mobile-First &amp; Cepat Dimuat</span>
+            <span class="fact-sep" aria-hidden="true">·</span>
+            <span>Desain Kustom Tanpa Template Pasaran</span>
+            <span class="fact-sep" aria-hidden="true">·</span>
+            <span>Langsung dengan Developer</span>
+          </div>
+        </div>
+
+        <div class="hero-visual-frame">
+          <img src="assets/hero-studio.png" alt="Pratinjau website bisnis AndaruStudio pada laptop dan smartphone" loading="eager">
+          <div class="hero-visual-caption">
+            <span>Company Profile · Landing Page · Sistem Web &amp; Desktop</span>
+            <span class="mono">AndaruStudio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Value Pillars -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Mengapa Bisnis Memilih AndaruStudio</h2>
+            <p>Website bukan sekadar pajangan digital. Struktur halaman, copywriting, dan kecepatannya dirancang agar calon pelanggan percaya sejak detik pertama.</p>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-ico">
+              <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path>
+              </svg>
+            </div>
+            <h3>Dirancang untuk Konversi</h3>
+            <p>Alur baca, penawaran utama, dan tombol WhatsApp ditempatkan pada posisi strategis agar pengunjung langsung paham nilai bisnis Anda dan mudah menghubungi.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-ico">
+              <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+                <path d="M12 18h.01"></path>
+              </svg>
+            </div>
+            <h3>Cepat di HP &amp; Siap SEO</h3>
+            <p>Dibangun dengan kode bersih tanpa script berat yang memperlambat loading di jaringan seluler, rapi di layar ponsel maupun desktop, dan ramah mesin pencari.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-ico">
+              <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Dikerjakan oleh Engineer Sungguhan</h3>
+            <p>Bukan sekadar tempel template. Kemampuan rekayasa AndaruStudio terbukti lewat karya sistem informasi web hingga perangkat lunak desktop Windows berbasis Rust.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Illustrated Services -->
+    <section id="layanan" class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Layanan yang Bisa Anda Pesan</h2>
+            <p>Fokus utama kami membantu pertumbuhan citra dan penjualan lewat website, serta membangun perangkat lunak pendukung operasional bila bisnis Anda membutuhkannya.</p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card featured">
+            <div class="service-media">
+              <span class="service-badge">Layanan Utama</span>
+              <img src="assets/service-web.png" alt="Ilustrasi website company profile, landing page jualan, dan personal branding">
+            </div>
+            <div class="service-body">
+              <h3>Website Company Profile, Jualan &amp; Personal Branding</h3>
+              <p class="service-desc">Untuk bisnis, klinik, konsultan, UMKM, maupun profil profesional yang ingin tampil kredibel dan mengarahkan calon pembeli langsung ke WhatsApp.</p>
+              <ul class="feature-bullets">
+                <li>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                  <span>Landing page jualan fokus satu penawaran dan CTA jelas</span>
+                </li>
+                <li>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                  <span>Company profile perusahaan, jasa, atau katalog produk UMKM</span>
+                </li>
+                <li>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                  <span>Website personal branding, portofolio karya &amp; integrasi Lynk.id</span>
+                </li>
+              </ul>
+              <div class="service-foot">
+                <a href="https://wa.me/6285117439988?text=Halo%20AndaruStudio%2C%20saya%20ingin%20tanya%20paket%20pembuatan%20website%20bisnis%20atau%20personal%20branding." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+                  <span>Tanya Paket Website</span>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-media">
+              <img src="assets/service-webapp.png" alt="Ilustrasi sistem informasi dan aplikasi web kustom">
+            </div>
+            <div class="service-body">
+              <h3>Sistem Informasi &amp; Aplikasi Web Kustom</h3>
+              <p class="service-desc">Untuk instansi, kantor, dan bisnis yang ingin merapikan alur administrasi, penjadwalan, kalkulasi biaya, atau pembuatan dokumen otomatis di browser.</p>
+              <ul class="feature-bullets">
+                <li>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                  <span>Sistem penjadwalan otomatis, logbook &amp; portal layanan</span>
+                </li>
+                <li>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                  <span>Generator invoice, nota usaha, surat tugas &amp; laporan kerja</span>
+                </li>
+                <li>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                  <span>Opsi aplikasi web 100% lokal di browser tanpa unggah ke server</span>
+                </li>
+              </ul>
+              <div class="service-foot">
+                <a href="https://wa.me/6285117439988?text=Halo%20AndaruStudio%2C%20saya%20ingin%20diskusi%20pembuatan%20sistem%20informasi%20berbasis%20web." target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">
+                  <span>Diskusi Sistem Web</span>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-media">
+              <img src="assets/service-desktop.png" alt="Ilustrasi aplikasi desktop Windows berbasis Rust dan otomasi">
+            </div>
+            <div class="service-body">
+              <h3>Software Desktop Windows (Rust) &amp; Otomasi</h3>
+              <p class="service-desc">Untuk kebutuhan aplikasi desktop portabel yang sangat cepat, hemat memori, berjalan senyap di System Tray, serta ekstensi otomasi browser.</p>
+              <ul class="feature-bullets">
+                <li>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                  <span>Aplikasi desktop Rust (.exe) portabel tanpa perlu instalasi rumit</span>
+                </li>
+                <li>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                  <span>Antarmuka DirectX 12 bebas flicker dengan mode Terang &amp; Gelap</span>
+                </li>
+                <li>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                  <span>Ekstensi Chrome Manifest V3 untuk otomasi input data &amp; workflow</span>
+                </li>
+              </ul>
+              <div class="service-foot">
+                <a href="https://wa.me/6285117439988?text=Halo%20AndaruStudio%2C%20saya%20ingin%20diskusi%20pembuatan%20aplikasi%20desktop%20Windows%20atau%20otomasi." target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">
+                  <span>Diskusi Aplikasi Desktop</span>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Portfolio -->
+    <section id="portofolio" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Karya Pilihan yang Membuktikan Kualitas Kami</h2>
+            <p>Pilihan proyek nyata yang siap digunakan maupun dijadikan referensi untuk website, sistem operasional, atau aplikasi bisnis Anda berikutnya.</p>
+          </div>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="filter-group" id="category-filters" role="group" aria-label="Filter kategori portofolio"></div>
+
+          <div class="search-box">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input type="search" id="project-search" class="search-input" placeholder="Cari proyek, manfaat, atau teknologi" aria-label="Cari proyek">
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+        <div class="empty-state" id="projects-empty" style="display:none;">
+          <p>Tidak ada proyek yang sesuai dengan filter atau kata kunci pencarian.</p>
+          <button type="button" id="reset-filters-btn" class="btn btn-secondary btn-sm">Tampilkan Semua Proyek</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive UI Craft Proof -->
+    <section class="section section-muted">
+      <div class="container craft-grid">
+        <div class="craft-copy">
+          <h2>Detail Antarmuka yang Sama Kami Terapkan pada Proyek Anda</h2>
+          <p>
+            Kerapian tipografi, kejelasan status, dan respons tombol yang konsisten pada aplikasi desktop Rust AndaruStudio menjadi standar yang sama saat kami merancang website company profile maupun sistem web klien.
+          </p>
+          <ul class="feature-bullets">
+            <li>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              <span>Kontras teks terjaga baik di Mode Terang maupun Mode Gelap</span>
+            </li>
+            <li>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              <span>Komponen interaktif ringan tanpa animasi berat yang mengganggu</span>
+            </li>
+            <li>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              <span>Ikon vektor seragam dan hierarki informasi yang langsung terbaca</span>
+            </li>
+          </ul>
+          <a href="https://lynk.id/andarustudio" target="_blank" rel="noopener noreferrer" class="link-plain">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <span>Lihat rilis produk di https://lynk.id/andarustudio</span>
+          </a>
+        </div>
+
+        <div class="app-window" aria-label="Pratinjau interaktif kualitas antarmuka aplikasi AndaruStudio">
+          <div class="window-titlebar">
+            <div class="window-brand">
+              <img src="assets/andarustudio-logo.png" alt="AndaruStudio" width="18" height="18">
+              <span>AndaruStudio Desktop Suite</span>
+            </div>
+            <span class="window-meta mono">Rust · wgpu DX12</span>
+          </div>
+
+          <div class="window-tabs" role="tablist" aria-label="Pilih contoh aplikasi desktop">
+            <button type="button" class="window-tab active" data-app="shama" role="tab" aria-selected="true">
+              <img src="assets/shama-icon.png" alt="" width="16" height="16">
+              <span>Shama</span>
+            </button>
+            <button type="button" class="window-tab" data-app="raksha" role="tab" aria-selected="false">
+              <img src="assets/raksha-icon.png" alt="" width="16" height="16">
+              <span>Raksha</span>
+            </button>
+            <button type="button" class="window-tab" data-app="kosha" role="tab" aria-selected="false">
+              <img src="assets/kosha-icon.png" alt="" width="16" height="16">
+              <span>Kosha</span>
+            </button>
+            <button type="button" class="window-tab" data-app="anka" role="tab" aria-selected="false">
+              <img src="assets/anka-icon.png" alt="" width="16" height="16">
+              <span>Anka</span>
+            </button>
+          </div>
+
+          <div class="window-body" id="showcase-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Step Workflow -->
+    <section id="alur" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Alur Kerja dari Ide hingga Siap Online</h2>
+            <p>Proses kerja dibuat ringkas dan transparan agar Anda tidak pusing memikirkan istilah teknis.</p>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Diskusi Kebutuhan</h3>
+            <p>Ceritakan profil usaha, target pembeli, dan tujuan website atau aplikasi Anda melalui chat WhatsApp singkat.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Rancangan &amp; Penawaran</h3>
+            <p>Anda menerima struktur halaman, estimasi waktu pengerjaan, dan rincian biaya yang jelas sejak awal.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Pengerjaan &amp; Review</h3>
+            <p>Website atau aplikasi dibangun bertahap dengan tautan pratinjau agar Anda bisa memeriksa isi serta tampilannya langsung.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">04</span>
+            <h3>Serah Terima &amp; Dukungan</h3>
+            <p>Rilis final siap pakai ke domain atau perangkat Anda, dilengkapi panduan penggunaan dan dukungan teknis.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Pertanyaan yang Sering Diajukan</h2>
+            <p>Jawaban singkat sebelum kita memulai diskusi proyek Anda.</p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>Apa saja yang perlu disiapkan untuk membuat website bisnis?</span>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <p>Cukup siapkan nama usaha, daftar produk atau layanan, nomor WhatsApp tujuan, serta logo atau foto bila sudah ada. Bila materi teks belum rapi, kami bantu menyusunnya agar lebih menjual.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Apakah bisa memesan sistem web atau aplikasi desktop Rust kustom?</span>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <p>Bisa. Selain website company profile, jualan, dan personal branding, AndaruStudio juga mengerjakan sistem informasi berbasis web, utilitas browser lokal, hingga aplikasi desktop Windows berbasis Rust.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Bagaimana jika saya ingin membeli produk yang sudah jadi?</span>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <p>Anda dapat melihat dan mengakses produk digital serta perangkat lunak siap pakai melalui halaman resmi kami di https://lynk.id/andarustudio atau menanyakan ketersediaan lisensinya lewat WhatsApp.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Apakah website sudah rapi saat dibuka dari HP dan tombol mengarah ke WA?</span>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <p>Ya. Setiap website dibangun dengan prinsip mobile-first sehingga nyaman dibaca di layar smartphone, ringan dimuat, dan seluruh tombol aksi terhubung langsung ke WhatsApp atau katalog Lynk.id Anda.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Conversion CTA & Contact -->
+    <section id="kontak" class="section">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <h2>Siap Membuat Bisnis Anda Tampil Lebih Meyakinkan?</h2>
+            <p>
+              Diskusikan kebutuhan website company profile, landing page jualan, personal branding, sistem web, atau aplikasi desktop Windows Anda langsung bersama developer AndaruStudio.
+            </p>
+            <div class="cta-actions">
+              <a href="https://wa.me/6285117439988?text=Halo%20AndaruStudio%2C%20saya%20ingin%20konsultasi%20pembuatan%20website%20atau%20aplikasi." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                </svg>
+                <span>Mulai Konsultasi via WhatsApp</span>
+              </a>
+              <a href="https://lynk.id/andarustudio" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 3h6v6"></path>
+                  <path d="M10 14 21 3"></path>
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                </svg>
+                <span>Kunjungi Website AndaruStudio</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-links-box">
+            <a href="https://wa.me/6285117439988" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <div class="contact-item-left">
+                <div class="contact-ico green">
+                  <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <span class="contact-item-title">WhatsApp Resmi AndaruStudio</span>
+                  <span class="contact-item-url tabular">+62 851-1743-9988 (https://wa.me/6285117439988)</span>
+                </div>
+              </div>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+
+            <a href="https://lynk.id/andarustudio" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <div class="contact-item-left">
+                <div class="contact-ico blue">
+                  <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                  </svg>
+                </div>
+                <div>
+                  <span class="contact-item-title">Katalog Produk &amp; Rilis Resmi</span>
+                  <span class="contact-item-url">https://lynk.id/andarustudio</span>
+                </div>
+              </div>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img src="assets/andarustudio-logo.png" alt="AndaruStudio" width="24" height="24" style="border-radius:5px;">
+        <span>AndaruStudio · <span class="tabular">© 2026 AndaruStudio</span></span>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://lynk.id/andarustudio" target="_blank" rel="noopener noreferrer" class="link-plain">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          <span>https://lynk.id/andarustudio</span>
+        </a>
+        <a href="https://wa.me/6285117439988" target="_blank" rel="noopener noreferrer" class="link-plain">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+          </svg>
+          <span>WhatsApp 0851-1743-9988</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog" id="modal-dialog">
+      <div class="modal-head">
+        <div class="modal-identity">
+          <div class="project-icon-box" id="modal-icon-box"></div>
+          <div>
+            <h3 class="modal-title" id="modal-title"></h3>
+            <div class="modal-meta" id="modal-meta"></div>
+          </div>
+        </div>
+        <button type="button" id="modal-close" class="btn-icon" aria-label="Tutup detail proyek">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div id="modal-benefit" class="project-benefit" style="margin-bottom:12px;"></div>
+      <div id="modal-philosophy" class="status-line" style="display:none; background-color:var(--bg-app); color:var(--text-secondary); border:1px solid var(--border); margin-bottom:12px;"></div>
+      <p class="modal-desc" id="modal-desc"></p>
+
+      <h4 class="modal-subhead">Fitur &amp; Manfaat Utama</h4>
+      <ul class="feature-bullets" id="modal-features"></ul>
+
+      <h4 class="modal-subhead">Teknologi &amp; Format</h4>
+      <div class="stack-row" id="modal-stack"></div>
+
+      <div class="modal-actions">
+        <a id="modal-wa" href="https://wa.me/6285117439988" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+          </svg>
+          <span>Pesan Proyek Serupa via WhatsApp</span>
+        </a>
+        <a id="modal-lynk" href="https://lynk.id/andarustudio" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          <span>Lihat Katalog Lynk.id</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
 </body>
 </html>
